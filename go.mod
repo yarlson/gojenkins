@@ -1,4 +1,4 @@
-module github.com/yarlson/gojenkins/v2
+module github.com/bndr/gojenkins
 
 go 1.13
 
