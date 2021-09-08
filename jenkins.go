@@ -168,6 +168,9 @@ func (j *Jenkins) CreateNode(ctx context.Context, name string, numExecutors int,
 	node := &Node{Jenkins: j, Raw: new(NodeResponse), Base: "/computer/" + name}
 	NodeType := "hudson.slaves.DumbSlave$DescriptorImpl"
 	Mode := "NORMAL"
+	if _, ok := params["mode"]; ok {
+		Mode = params["mode"]
+	}
 	qr := map[string]string{
 		"name": name,
 		"type": NodeType,
